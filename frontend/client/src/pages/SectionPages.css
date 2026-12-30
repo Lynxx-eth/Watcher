@@ -132,7 +132,7 @@
 }
 .watchlist-layout > .w-panel { min-width: 0; }
 .watchlist-layout > .w-panel:nth-child(3) { min-height: 390px; }
-.watchlist-layout > .w-panel:nth-child(4) { min-height: 390px; }
+.watchlist-layout > .w-panel:nth-child(3) { grid-column: 1 / -1; }
 @media (max-width: 900px) {
   .watchlist-layout { grid-template-columns: 1fr; grid-template-rows: auto; }
   .watchlist-layout > .w-panel:nth-child(3), .watchlist-layout > .w-panel:nth-child(4) { min-height: 0; }

@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Navigate, useNavigate } from "react-router";
 import { motion } from "motion/react";
-import { AcademicAttribution, Backdrop, Logo, Panel, TechButton, TechInput } from "@watcher/ui";
+import { Backdrop, FictionBanner, Logo, Panel, TechButton, TechInput } from "@watcher/ui";
 import { PRODUCT } from "@watcher/shared/constants";
 import { ApiError, adminLogin } from "../services/api";
 import { useAdminSession } from "../session";
@@ -44,6 +44,7 @@ export function AdminLoginPage() {
   return (
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
       <Backdrop />
+      <FictionBanner />
       <div style={{ position: "relative", zIndex: 1, flex: 1, display: "grid", placeItems: "center", padding: 24 }}>
         <motion.div
           style={{ width: "min(400px, 100%)", display: "flex", flexDirection: "column", gap: 28 }}
@@ -77,7 +78,6 @@ export function AdminLoginPage() {
               </TechButton>
             </form>
           </Panel>
-          <AcademicAttribution />
         </motion.div>
       </div>
     </div>

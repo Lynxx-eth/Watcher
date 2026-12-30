@@ -7,6 +7,7 @@ import {
   bioTone,
   Chip,
   DataRows,
+  FictionBanner,
   fmtDob,
   LogoMark,
   Panel,
@@ -22,6 +23,7 @@ import { ScannerPanel } from "../components/confidential/ScannerPanel";
 import type { RegionId } from "../three/body/regions";
 import { BRAIN_REGIONS, type BrainRegionId } from "../three/brain/brainGeometry";
 import { NeuralWaveform } from "../components/confidential/NeuralWaveform";
+import { LocationGlobePanel } from "../components/confidential/LocationGlobePanel";
 import { MapTileView } from "../components/maps/MapTileView";
 import "./ConfidentialPage.css";
 
@@ -183,13 +185,13 @@ export function ConfidentialPage() {
   return (
     <div className="conf">
       <Backdrop />
+      <FictionBanner />
 
       <header className="conf__bar">
         <span className="conf__brand">
           <LogoMark size={26} /> WATCHER <span className="w-c-crit">CONFIDENTIAL</span>
         </span>
         <span className="w-label">{p ? `${p.projectId} · ${p.classification}` : "—"}</span>
-        <span className="conf__attribution">ACADEMIC CONCEPT · NOT AN OFFICIAL CIA SERVICE</span>
         <span className={`conf__timer${left !== null && left < 60 ? " is-low" : ""}`} aria-live="polite">
           SESSION {mm}:{ss}
         </span>
@@ -237,9 +239,7 @@ export function ConfidentialPage() {
           </div>
 
           <motion.div className="conf__right" {...enter(2)}>
-            <Panel title="Geographic Location" code="CF-GEO" flush>
-              <MapTileView location={p.location} />
-            </Panel>
+            <LocationGlobePanel location={p.location} onStep={(s, text) => (s === 2 || s === 4 || s === 7) && push(text, s === 7 ? "ok" : undefined)} />
             <Panel title="Supplied Address" code="CF-ADR">
               <DataRows
                 rows={[
@@ -269,7 +269,13 @@ export function ConfidentialPage() {
             </Panel>
           </motion.div>
 
-          <motion.div className="conf__bottom" {...enter(3)}>
+          <motion.div className="conf__map" {...enter(3)}>
+            <Panel title="Location Map" code="CF-MAP" flush>
+              <MapTileView location={p.location} />
+            </Panel>
+          </motion.div>
+
+          <motion.div className="conf__bottom" {...enter(4)}>
             <Panel title={`Neural Activity${brainLabel ? ` — ${brainLabel}` : ""}`} code="CF-NRL">
               <NeuralWaveform focus={brainLabel} />
             </Panel>
@@ -279,7 +285,7 @@ export function ConfidentialPage() {
                   { k: "Channel", v: <span className="w-c-ok">ENCRYPTED (TLS)</span> },
                   { k: "Verification", v: <span className="w-c-ok">ID + PIN</span> },
                   { k: "Auto-lock", v: `${mm}:${ss}` },
-                  { k: "Render", v: "WebGL / Three.js" },
+                  { k: "Render", v: "Simulation" },
                 ]}
               />
             </Panel>

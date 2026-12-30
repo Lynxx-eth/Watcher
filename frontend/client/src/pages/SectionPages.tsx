@@ -5,7 +5,6 @@ import { useProfileData } from "../hooks/useProfileData";
 import { ActivityPanel, BiometricPanel, CaseNotesPanel } from "../components/dashboard/LowerPanels";
 import { DossierPanel } from "../components/dashboard/DossierPanel";
 import { MapTileView } from "../components/maps/MapTileView";
-import { RemovalWorkflowPanel } from "../components/watchlists/RemovalWorkflowPanel";
 import { LinkAnalysisPanel } from "../components/dashboard/LinkPanels";
 import "./SectionPages.css";
 
@@ -46,7 +45,6 @@ export function IntelligencePage() {
             <Panel title="Geographic Intelligence" code="IN-GEO" flush>
               <MapTileView location={p.location} />
             </Panel>
-            <RemovalWorkflowPanel profile={p} />
           </div>
         </div>
       )}
@@ -73,7 +71,7 @@ export function WatchlistsPage() {
                   { k: "Priority", v: p.priority },
                 ]}
               />
-              <p className="panel-foot">Status supplied by the profile owner</p>
+              <p className="panel-foot">Status chosen by the profile owner · fictional display</p>
             </Panel>
             <Panel title="Threat Matrix" code="WL-02">
               <div className="matrix">
@@ -97,7 +95,6 @@ export function WatchlistsPage() {
             <Panel title="Geographic Location" code="WL-GEO" flush>
               <MapTileView location={p.location} />
             </Panel>
-            <RemovalWorkflowPanel profile={p} />
           </div>
         );
       }}
@@ -171,13 +168,13 @@ export function ReportsPage() {
           </div>
           <div className="report__sheet">
             <header className="report__head">
-              <strong>WATCHER · ACADEMIC DOSSIER REPORT</strong>
+              <strong>WATCHER · DOSSIER REPORT</strong>
               <span>
                 {p.projectId} · generated {fmtStamp(new Date().toISOString())} UTC
               </span>
             </header>
             <p className="report__notice">
-              Independent academic project · Not affiliated with the CIA · Profile values are supplied by the profile owner.
+              Fictional entertainment document. All values were entered by the profile owner; all scores are simulated.
             </p>
             <DataRows
               rows={[

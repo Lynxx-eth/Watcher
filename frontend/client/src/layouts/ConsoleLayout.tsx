@@ -30,7 +30,7 @@ function ConsoleFrame() {
   return (
     <ConsoleShell
       subtitle={PRODUCT.clientTitle}
-      network="SECURE CHANNEL // TLS PROTECTED"
+      network="SECURE CHANNEL // SIMULATED ENVIRONMENT"
       user={session ? `${session.displayName} · ${session.projectId}` : "—"}
       nav={CLIENT_NAV}
       alert={alert}

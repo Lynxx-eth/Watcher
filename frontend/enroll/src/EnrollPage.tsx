@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { AcademicAttribution, Backdrop, Chip, DataRows, Logo, Panel, TechButton, TechInput, useReducedMotion } from "@watcher/ui";
+import { Backdrop, Chip, DataRows, FictionBanner, Logo, Panel, TechButton, TechInput, useReducedMotion } from "@watcher/ui";
 import { ApiError, enroll, MAIN_SITE_URL, uploadMyPhoto, type EnrollPayload, type SessionInfo } from "./api";
 import "./EnrollPage.css";
 
@@ -214,7 +214,7 @@ export function EnrollPage() {
       <Select label="Fingerprints" value={f.fingerprint} options={BIO} onChange={(v) => set("fingerprint", v)} />
       <Select label="Iris scan" value={f.iris} options={BIO} onChange={(v) => set("iris", v)} />
       <Select label="DNA profile" value={f.dna} options={BIO} onChange={(v) => set("dna", v)} />
-      <p className="w-field__hint enr-span">These are profile display fields. No biometric samples or raw biometric measurements are uploaded.</p>
+      <p className="w-field__hint enr-span">These are display choices for your fictional console. No biometric data is collected.</p>
     </div>,
     <div className="enr-fields" key="notes">
       <label className="w-field">
@@ -242,7 +242,8 @@ export function EnrollPage() {
       <label className="enr-check enr-consent">
         <input type="checkbox" checked={f.consent} onChange={(e) => set("consent", e.target.checked)} />
         <span>
-          I confirm this profile is <strong>about me</strong>, that I am creating it myself, and that the information I provide is accurate to the best of my knowledge.
+          I confirm this profile is <strong>about me</strong>, that I'm creating it myself, and that I understand WATCHER is a
+          fictional entertainment experience with no connection to any government or real watchlist.
         </span>
       </label>
     </div>,
@@ -251,6 +252,7 @@ export function EnrollPage() {
   return (
     <div className="enr">
       <Backdrop />
+      <FictionBanner />
       <div className="enr__wrap">
         <div className="enr__top">
           <Logo size={40} sub="Create your own profile" />
@@ -326,7 +328,6 @@ export function EnrollPage() {
             </div>
           </Panel>
         )}
-        <AcademicAttribution />
       </div>
     </div>
   );

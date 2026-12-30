@@ -2,12 +2,6 @@
 # In Render: New + → Blueprint → pick this repo + the watcher-fullstack branch.
 # After it deploys, set the three *_ORIGIN values to your Vercel site URLs
 # (see DEPLOY.md), and run the one-time admin/seed commands in the Render Shell.
-databases:
-  - name: watcher-db
-    plan: free
-    databaseName: watcher
-    user: watcher
-
 services:
   - type: web
     name: watcher-api
@@ -22,9 +16,7 @@ services:
       - key: ENVIRONMENT
         value: production
       - key: DATABASE_URL
-        fromDatabase:
-          name: watcher-db
-          property: connectionString
+        sync: false
       - key: COOKIE_SECURE
         value: "true"
       # Sites are on a different domain (Vercel) than this API, so the cookie

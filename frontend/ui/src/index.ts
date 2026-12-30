@@ -4,7 +4,7 @@ import "./styles/shell.css";
 
 export * from "./components/primitives";
 export * from "./components/Logo";
-export * from "./components/AcademicAttribution";
+export * from "./components/FictionBanner";
 export * from "./components/ConsoleShell";
 export * from "./effects/Backdrop";
 export * from "./hooks/useClock";

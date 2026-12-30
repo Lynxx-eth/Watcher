@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { NavLink } from "react-router";
 import type { NavItem } from "@watcher/shared/constants";
-import { AcademicAttribution } from "./AcademicAttribution";
+import { FictionBanner } from "./FictionBanner";
 import { Logo } from "./Logo";
 import { StatusDot } from "./primitives";
 import { Backdrop } from "../effects/Backdrop";
@@ -24,7 +24,7 @@ export interface ConsoleShellProps {
 }
 
 /**
- * Full-viewport console frame: header → nav → content → status bar → attribution.
+ * Full-viewport console frame: banner → header → nav → content → status bar.
  * Shared by client and admin so both apps read as one product.
  */
 export function ConsoleShell({ subtitle, network, user, nav, status, alert, rightStatus, children }: ConsoleShellProps) {
@@ -32,6 +32,7 @@ export function ConsoleShell({ subtitle, network, user, nav, status, alert, righ
   return (
     <div className="w-shell">
       <Backdrop beam={false} />
+      <FictionBanner />
 
       <header className="w-shell__header">
         <div className="w-shell__brand">
@@ -80,7 +81,6 @@ export function ConsoleShell({ subtitle, network, user, nav, status, alert, righ
         </div>
         {rightStatus && <div className="w-shell__status-right">{rightStatus}</div>}
       </footer>
-      <div className="w-shell__attribution"><AcademicAttribution /></div>
     </div>
   );
 }

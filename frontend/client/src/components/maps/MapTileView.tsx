@@ -42,7 +42,7 @@ function formatCoordinate(value: number, positive: string, negative: string) {
 
 export function MapTileView({ location, variant = "default" }: { location: Location; variant?: "default" | "compact" }) {
   const mapRef = useRef<HTMLDivElement>(null);
-  const dragRef = useRef<{ pointerX: number; pointerY: number; origin: Point; zoom: number } | null>(null);
+  const dragRef = useRef<{ pointerX: number; pointerY: number; origin: { x: number; y: number }; zoom: number } | null>(null);
   const geo = location?.geo ?? null;
   const [view, setView] = useState<View>(() => ({
     center: geo ? { lat: geo.lat, lon: geo.lon } : { lat: 16, lon: 8 },

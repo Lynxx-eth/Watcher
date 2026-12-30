@@ -2,7 +2,7 @@
   position: relative;
   min-height: 100vh;
   display: grid;
-  grid-template-rows: var(--w-header-h) var(--w-nav-h) 1fr var(--w-status-h) 18px;
+  grid-template-rows: auto var(--w-header-h) var(--w-nav-h) 1fr var(--w-status-h);
   grid-template-columns: minmax(0, 1fr);
 }
 .w-shell > *:not(.w-backdrop) {

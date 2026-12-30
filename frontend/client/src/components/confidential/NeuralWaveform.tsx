@@ -2,7 +2,8 @@ import { useEffect, useRef } from "react";
 import { useReducedMotion } from "@watcher/ui";
 
 /**
- * Multi-channel neural waveform visualisation rendered on a canvas.
+ * Simulated multi-channel "neural activity" trace (canvas). Purely visual:
+ * it is generated from sine/noise mixes, not measured from anything.
  */
 const DEFAULT_CHANNELS = ["FRONTAL", "PARIETAL", "TEMPORAL", "OCCIPITAL", "CEREBELLUM"];
 
@@ -70,8 +71,8 @@ export function NeuralWaveform({ channels = DEFAULT_CHANNELS, focus }: { channel
 
   return (
     <div className="nwave">
-      <canvas ref={ref} style={{ width: "100%", height: "100%", display: "block" }} aria-label="Neural waveform visualisation" role="img" />
-      <span className="nwave__tag">SIGNAL VISUALISATION</span>
+      <canvas ref={ref} style={{ width: "100%", height: "100%", display: "block" }} aria-label="Simulated neural activity trace" role="img" />
+      <span className="nwave__tag">Simulated</span>
     </div>
   );
 }
