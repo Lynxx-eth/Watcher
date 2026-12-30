@@ -1,14 +1,16 @@
-import { Suspense, lazy, useEffect, useMemo, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Panel, TechButton, useReducedMotion } from "@watcher/ui";
 import { BootSequence, type BootLine } from "../effects/BootSequence";
 import { REGION_BY_ID, type RegionId } from "../../three/body/regions";
 import { BRAIN_REGIONS, type BrainRegionId } from "../../three/brain/brainGeometry";
-import { BODY_MODEL_URL } from "../../three/body/GlbBody";
+import { SCAN_LAYERS, SWEEP_SECONDS, type ScanLayer } from "../../three/body/scanProgram";
 import "./ScannerPanel.css";
 
 const BodyScene = lazy(() => import("../../three/body/BodyScene"));
 const BrainScene = lazy(() => import("../../three/brain/BrainScene"));
+
+const BODY_MODEL_URL = "/models/human.glb";
 
 const INIT: BootLine[] = [
   { text: "Initialising holographic projector" },
@@ -52,6 +54,13 @@ export function ScannerPanel({ stage, selected, onSelect, mode, brainRegion, onB
   const webgl = useMemo(hasWebGL, []);
   const glb = useGlbAvailable();
   const [bannerGone, setBannerGone] = useState(false);
+  const [layer, setLayer] = useState<ScanLayer>("surface");
+  const [pass, setPass] = useState(0);
+  const [locked, setLocked] = useState<ScanLayer | null>(null);
+  const onLayer = useCallback((l: ScanLayer) => {
+    setLayer(l);
+    setPass((n) => n + 1);
+  }, []);
 
   useEffect(() => {
     if (stage < 6) return;
@@ -65,7 +74,7 @@ export function ScannerPanel({ stage, selected, onSelect, mode, brainRegion, onB
 
   return (
     <Panel title={brain ? "Neural Visualisation" : "Holographic Scanner"} code={brain ? "CF-NEU" : "CF-SCAN"} flush>
-      <div className={`scanner${stage === 0 ? " is-dark" : ""}`}>
+      <div className={`scanner${stage === 0 ? " is-dark" : ""}${glb ? " has-layers" : ""}`}>
         {webgl ? (
           <>
             {/* Body stays mounted (paused) so returning doesn't replay the materialise sequence. */}
@@ -77,13 +86,13 @@ export function ScannerPanel({ stage, selected, onSelect, mode, brainRegion, onB
               aria-hidden={brain}
             >
               <Suspense fallback={<div className="scanner__center w-label">Loading projector…</div>}>
-                <BodyScene stage={stage} reducedMotion={reduced} useGlb={glb} selected={selected} onSelect={onSelect} paused={brain} />
+                <BodyScene stage={stage} reducedMotion={reduced} useGlb={glb} selected={selected} onSelect={onSelect} lockedLayer={locked} onLayer={onLayer} paused={brain} />
               </Suspense>
             </motion.div>
             <AnimatePresence>
               {brain && (
                 <motion.div
-                  className="scanner__layer"
+                  className="scanner__layer scanner__layer--full"
                   initial={reduced ? false : { opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.85 }}
@@ -138,7 +147,39 @@ export function ScannerPanel({ stage, selected, onSelect, mode, brainRegion, onB
         {stage >= 6 && !brain && (
           <div className="scanner__status w-label">
             <span className="scanner__dot" /> {bannerGone ? "Scan active" : ""}
-            <span className="scanner__src">{glb ? "Model: GLB" : "Model: procedural"}</span>
+            <span className="scanner__src">Simulated</span>
+          </div>
+        )}
+
+        {stage >= 6 && !brain && glb && (
+          <div className="scanner__layers">
+            <div className="scanner__pass">
+              <span className="w-label">Layer</span>
+              <strong>{SCAN_LAYERS.find((l) => l.id === layer)?.label}</strong>
+              {!reduced && (
+                <span className="scanner__bar" aria-hidden>
+                  <span key={pass} style={{ animationDuration: `${SWEEP_SECONDS}s` }} />
+                </span>
+              )}
+            </div>
+            <div className="scanner__pick" role="group" aria-label="Scan layer">
+              {!reduced && (
+                <button type="button" className={locked === null ? "is-on" : ""} aria-pressed={locked === null} onClick={() => setLocked(null)}>
+                  Auto
+                </button>
+              )}
+              {SCAN_LAYERS.map((l) => {
+                const on = reduced ? layer === l.id : locked === l.id;
+                return (
+                  <button key={l.id} type="button" className={on ? "is-on" : ""} aria-pressed={on} onClick={() => setLocked(l.id)}>
+                    {l.label}
+                  </button>
+                );
+              })}
+            </div>
+            <a className="scanner__credit" href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noreferrer">
+              Anatomy: BodyParts3D, © DBCLS, CC BY 4.0
+            </a>
           </div>
         )}
 

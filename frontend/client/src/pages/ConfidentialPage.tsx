@@ -22,7 +22,7 @@ import { ScannerPanel } from "../components/confidential/ScannerPanel";
 import type { RegionId } from "../three/body/regions";
 import { BRAIN_REGIONS, type BrainRegionId } from "../three/brain/brainGeometry";
 import { NeuralWaveform } from "../components/confidential/NeuralWaveform";
-import { LocationGlobePanel } from "../components/confidential/LocationGlobePanel";
+import { MapTileView } from "../components/maps/MapTileView";
 import "./ConfidentialPage.css";
 
 interface LogLine {
@@ -237,7 +237,9 @@ export function ConfidentialPage() {
           </div>
 
           <motion.div className="conf__right" {...enter(2)}>
-            <LocationGlobePanel location={p.location} onStep={(s, text) => (s === 2 || s === 4 || s === 7) && push(text, s === 7 ? "ok" : undefined)} />
+            <Panel title="Geographic Location" code="CF-GEO" flush>
+              <MapTileView location={p.location} />
+            </Panel>
             <Panel title="Supplied Address" code="CF-ADR">
               <DataRows
                 rows={[
