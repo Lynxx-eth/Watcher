@@ -1,7 +1,7 @@
 import { useRef, useState, type FormEvent } from "react";
 import { Navigate, useNavigate } from "react-router";
 import { AnimatePresence, motion } from "motion/react";
-import { Backdrop, FictionBanner, Logo, ParticleField, StatusDot, TechButton, TechInput, useClock } from "@watcher/ui";
+import { AcademicAttribution, Backdrop, Logo, ParticleField, StatusDot, TechButton, TechInput, useClock } from "@watcher/ui";
 import { PRODUCT } from "@watcher/shared/constants";
 import { BootSequence, type BootLine } from "../components/effects/BootSequence";
 import { ApiError, requestAccess, type SessionInfo } from "../services/api";
@@ -81,7 +81,6 @@ export function LoginPage() {
     <div className="login">
       <Backdrop />
       <ParticleField />
-      <FictionBanner />
 
       <div className="login__frame">
         <header className="login__top">
@@ -189,7 +188,7 @@ export function LoginPage() {
 
         <footer className="login__foot">
           <span>WATCHER © {new Date().getFullYear()}</span>
-          <span>Profiles are created by their owners · Simulated visuals</span>
+          <AcademicAttribution />
         </footer>
       </div>
     </div>

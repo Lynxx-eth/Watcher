@@ -7,7 +7,6 @@ import {
   bioTone,
   Chip,
   DataRows,
-  FictionBanner,
   fmtDob,
   LogoMark,
   Panel,
@@ -184,13 +183,13 @@ export function ConfidentialPage() {
   return (
     <div className="conf">
       <Backdrop />
-      <FictionBanner />
 
       <header className="conf__bar">
         <span className="conf__brand">
           <LogoMark size={26} /> WATCHER <span className="w-c-crit">CONFIDENTIAL</span>
         </span>
         <span className="w-label">{p ? `${p.projectId} · ${p.classification}` : "—"}</span>
+        <span className="conf__attribution">ACADEMIC CONCEPT · NOT AN OFFICIAL CIA SERVICE</span>
         <span className={`conf__timer${left !== null && left < 60 ? " is-low" : ""}`} aria-live="polite">
           SESSION {mm}:{ss}
         </span>
@@ -278,7 +277,7 @@ export function ConfidentialPage() {
                   { k: "Channel", v: <span className="w-c-ok">ENCRYPTED (TLS)</span> },
                   { k: "Verification", v: <span className="w-c-ok">ID + PIN</span> },
                   { k: "Auto-lock", v: `${mm}:${ss}` },
-                  { k: "Render", v: "Simulation" },
+                  { k: "Render", v: "WebGL / Three.js" },
                 ]}
               />
             </Panel>

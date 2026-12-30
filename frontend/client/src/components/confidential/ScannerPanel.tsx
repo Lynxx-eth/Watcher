@@ -100,6 +100,13 @@ export function ScannerPanel({ stage, selected, onSelect, mode, brainRegion, onB
           <div className="scanner__center w-c-warn">WebGL is unavailable in this browser — 3D scanner disabled.</div>
         )}
 
+        {brain && (
+          <div className="scanner__brain-core" aria-label="Neural focus indicator">
+            <span className="scanner__brain-core-ring" />
+            <span className="scanner__brain-core-dot" />
+          </div>
+        )}
+
         {/* Scanning brackets */}
         <span className="scanner__br scanner__br--tl" aria-hidden />
         <span className="scanner__br scanner__br--tr" aria-hidden />
@@ -130,7 +137,7 @@ export function ScannerPanel({ stage, selected, onSelect, mode, brainRegion, onB
 
         {stage >= 6 && !brain && (
           <div className="scanner__status w-label">
-            <span className="scanner__dot" /> {bannerGone ? "Scan active · simulation" : ""}
+            <span className="scanner__dot" /> {bannerGone ? "Scan active" : ""}
             <span className="scanner__src">{glb ? "Model: GLB" : "Model: procedural"}</span>
           </div>
         )}
@@ -173,7 +180,7 @@ export function ScannerPanel({ stage, selected, onSelect, mode, brainRegion, onB
                 <div className="w-rows__k">State</div>
                 <div className="w-rows__v w-c-ok">{brainRegion === shownBrainRegion.id ? "Highlighted" : "Hover"}</div>
                 <div className="w-rows__k">Activity</div>
-                <div className="w-rows__v">Visual simulation only</div>
+                <div className="w-rows__v">Visual output</div>
               </div>
             </motion.div>
           )}
@@ -201,7 +208,7 @@ export function ScannerPanel({ stage, selected, onSelect, mode, brainRegion, onB
                 <div className="w-rows__k">Height</div>
                 <div className="w-rows__v w-mono-num">Y {region.anchor[1].toFixed(2)}</div>
                 <div className="w-rows__k">Status</div>
-                <div className="w-rows__v w-c-ok">Scanned · simulated</div>
+                <div className="w-rows__v w-c-ok">Visualised</div>
               </div>
 
             </motion.div>
@@ -211,7 +218,7 @@ export function ScannerPanel({ stage, selected, onSelect, mode, brainRegion, onB
         {stage >= 5 && (
           <div className="scanner__hint w-label">
             {brain
-              ? "Drag to rotate · scroll to zoom · click a lobe · not a medical measurement"
+              ? "Drag to rotate · scroll to zoom · select a neural region · visualisation only"
               : "Drag to rotate · scroll to zoom · click a body region · click the head for neural view"}
           </div>
         )}

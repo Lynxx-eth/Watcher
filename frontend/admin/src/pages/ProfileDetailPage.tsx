@@ -177,7 +177,7 @@ export function ProfileDetailPage() {
               <Chip tone={accessTone(st)} solid>{st}</Chip>
               <Chip tone={threatTone(data.threatLevel)}>{data.threatLevel}</Chip>
               {isLocked && <Chip tone="warn">Locked until {fmtStamp(data.lockedUntil!)}</Chip>}
-              {data.isDemo && <Chip tone="muted">Demo</Chip>}
+              {data.isDemo && <Chip tone="muted">Sample</Chip>}
             </div>
           </div>
           <div className="a-actions">

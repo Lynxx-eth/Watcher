@@ -4,6 +4,8 @@ import type { Profile, ProfileStats } from "@watcher/shared/types";
 import { useProfileData } from "../hooks/useProfileData";
 import { ActivityPanel, BiometricPanel, CaseNotesPanel } from "../components/dashboard/LowerPanels";
 import { DossierPanel } from "../components/dashboard/DossierPanel";
+import { MapTileView } from "../components/maps/MapTileView";
+import { RemovalWorkflowPanel } from "../components/watchlists/RemovalWorkflowPanel";
 import { LinkAnalysisPanel } from "../components/dashboard/LinkPanels";
 import "./SectionPages.css";
 
@@ -41,6 +43,10 @@ export function IntelligencePage() {
               />
             </Panel>
             <LinkAnalysisPanel stats={s} />
+            <Panel title="Geographic Intelligence" code="IN-GEO" flush>
+              <MapTileView location={p.location} />
+            </Panel>
+            <RemovalWorkflowPanel profile={p} />
           </div>
         </div>
       )}
@@ -54,7 +60,7 @@ export function WatchlistsPage() {
       {(p) => {
         const idx = THREAT_LEVELS.indexOf(p.threatLevel);
         return (
-          <div className="sect sect--1-1">
+          <div className="watchlist-layout">
             <Panel title="Watchlist Status" code="WL-01" alert={p.watchlistStatus === "ACTIVE"}>
               <div className="wl-hero" style={{ color: toneVar[watchTone(p.watchlistStatus)] }}>
                 {p.watchlistStatus}
@@ -67,7 +73,7 @@ export function WatchlistsPage() {
                   { k: "Priority", v: p.priority },
                 ]}
               />
-              <p className="panel-foot">Status chosen by the profile owner · fictional display</p>
+              <p className="panel-foot">Status supplied by the profile owner</p>
             </Panel>
             <Panel title="Threat Matrix" code="WL-02">
               <div className="matrix">
@@ -88,6 +94,10 @@ export function WatchlistsPage() {
                 <Meter value={p.riskScore} label="Risk score" />
               </div>
             </Panel>
+            <Panel title="Geographic Location" code="WL-GEO" flush>
+              <MapTileView location={p.location} />
+            </Panel>
+            <RemovalWorkflowPanel profile={p} />
           </div>
         );
       }}
@@ -161,13 +171,13 @@ export function ReportsPage() {
           </div>
           <div className="report__sheet">
             <header className="report__head">
-              <strong>WATCHER · DOSSIER REPORT</strong>
+              <strong>WATCHER · ACADEMIC DOSSIER REPORT</strong>
               <span>
                 {p.projectId} · generated {fmtStamp(new Date().toISOString())} UTC
               </span>
             </header>
             <p className="report__notice">
-              Fictional entertainment document. All values were entered by the profile owner; all scores are simulated.
+              Independent academic project · Not affiliated with the CIA · Profile values are supplied by the profile owner.
             </p>
             <DataRows
               rows={[

@@ -325,22 +325,31 @@
   border-color: var(--w-critical);
 }
 
-/* ---------- Logo ---------- */
+/* ---------- CIA reference emblem / WATCHER wordmark ---------- */
 .w-logo {
   display: inline-flex;
   align-items: center;
   gap: var(--w-3);
   color: var(--w-text);
+  min-width: 0;
 }
 .w-logo__mark {
   flex: none;
-  filter: drop-shadow(0 0 6px rgba(0, 229, 255, 0.55));
+  display: block;
+  object-fit: contain;
+  border: 1px solid rgba(215, 182, 109, 0.44);
+  border-radius: 50%;
+  background: #06111f;
+  filter: drop-shadow(0 0 8px rgba(215, 182, 109, 0.24));
 }
+.w-logo__copy { display: flex; flex-direction: column; min-width: 0; }
 .w-logo__word {
   font-family: var(--w-font-display);
   font-weight: 700;
   letter-spacing: 0.32em;
   line-height: 1;
+  color: var(--w-gold-bright);
+  text-shadow: 0 0 15px rgba(215, 182, 109, 0.16);
 }
 .w-logo__sub {
   display: block;
@@ -351,25 +360,11 @@
   letter-spacing: var(--w-tracking-wide);
   color: var(--w-muted);
 }
-
-/* ---------- Fiction banner (always visible) ---------- */
-.w-fiction {
-  position: relative;
-  z-index: 50;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--w-3);
-  min-height: var(--w-banner-h);
-  padding: 3px var(--w-3);
-  background: repeating-linear-gradient(-45deg, #2a1d00 0 10px, #1c1300 10px 20px);
-  border-bottom: 1px solid var(--w-warning);
-  color: var(--w-warning);
-  font-size: var(--w-fs-xs);
-  font-weight: 700;
-  letter-spacing: var(--w-tracking-wide);
+.w-academic-attribution {
+  color: rgba(145, 160, 177, 0.7);
+  font: 8px/1.4 var(--w-font-mono);
+  letter-spacing: 0.09em;
   text-transform: uppercase;
-  text-align: center;
 }
 
 /* ---------- Typewriter / terminal lines ---------- */
