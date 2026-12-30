@@ -31,7 +31,7 @@ export function ProfileTable({ rows, empty = "No profiles found." }: { rows: Adm
                 <Link to={`/profiles/${encodeURIComponent(r.projectId)}`} className="a-table__id">
                   {r.projectId}
                 </Link>
-                {r.isDemo && <span className="a-tag">demo</span>}
+                {r.isDemo && <span className="a-tag">sample</span>}
               </td>
               <td>{r.fullName}</td>
               <td>
