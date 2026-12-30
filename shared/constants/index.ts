@@ -8,10 +8,6 @@ export const PRODUCT = {
   build: "PHASE-11",
 } as const;
 
-/** Shown on every page of both apps. Kept short enough to fit one line on desktop. */
-export const FICTION_NOTICE =
-  "Fictional entertainment experience · Self-created profiles · Not affiliated with any government agency · All scans and scores are simulated";
-
 export const PALETTE = {
   bg: "#020711",
   bg2: "#06111F",
@@ -55,4 +51,4 @@ export const ADMIN_NAV: NavItem[] = [
 /** Project IDs are random 12-digit numbers, generated server-side. */
 export const PROJECT_ID_PATTERN = /^\d{12}$/;
 export const PROJECT_ID_PLACEHOLDER = "000000000000";
-export const DEMO_PROJECT_ID = "demo-0000";
+export const SAMPLE_PROJECT_ID = "sample-0000";
