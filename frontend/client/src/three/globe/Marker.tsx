@@ -7,7 +7,7 @@ import { fmtCoord, latLonToVec3, type GlobeLocation } from "./geo";
 const OUT = new Vector3(0, 0, 1);
 
 export interface MarkerProps {
-  loc: GlobeLocation | { id: string; label: string; lat: number; lon: number; simulated?: boolean };
+  loc: GlobeLocation;
   color?: string;
   active?: boolean;
   selected?: boolean;
