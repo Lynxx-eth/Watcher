@@ -56,7 +56,7 @@ export function DossierPanel({ p }: { p: Profile }) {
           ]}
         />
       </div>
-      <p className="panel-foot">Owner-entered values · simulated scoring</p>
+      <p className="panel-foot">Owner-provided values · profile risk index</p>
     </Panel>
   );
 }

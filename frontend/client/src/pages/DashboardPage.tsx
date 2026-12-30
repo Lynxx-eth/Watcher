@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { motion } from "motion/react";
-import { fmtLocation, useReducedMotion } from "@watcher/ui";
+import { useReducedMotion } from "@watcher/ui";
 import { useProfileData } from "../hooks/useProfileData";
 import { DossierPanel } from "../components/dashboard/DossierPanel";
 import { LinkAnalysisPanel, RelatedRecordsPanel } from "../components/dashboard/LinkPanels";
@@ -48,7 +48,7 @@ export function DashboardPage() {
       </div>
 
       <Enter i={3} className="dash__globe">
-        <GlobePanel subjectLabel={fmtLocation(p.location)} />
+        <GlobePanel location={p.location} />
       </Enter>
 
       <Enter i={4} className="dash__bio">
