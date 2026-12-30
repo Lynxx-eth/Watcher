@@ -8,9 +8,9 @@ export const PRODUCT = {
   build: "PHASE-11",
 } as const;
 
-/** Shown on every page of both apps. Kept short enough to fit one line on desktop. */
-export const FICTION_NOTICE =
-  "Fictional entertainment experience · Self-created profiles · Not affiliated with any government agency · All scans and scores are simulated";
+/** Shown on every page of every app. The short part always shows; the rest appears when there is room. */
+export const FICTION_NOTICE = "Fictional · Not a government service";
+export const FICTION_NOTICE_MORE = "Self-created profiles · Scans and scores are simulated";
 
 export const PALETTE = {
   bg: "#020711",
