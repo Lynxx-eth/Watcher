@@ -48,3 +48,6 @@
   .conf__center { min-height: 420px; }
   .conf__bar { flex-wrap: wrap; gap: var(--w-3); }
 }
+
+.conf__attribution { color: rgba(145, 160, 177, 0.68); font: 8px var(--w-font-mono); letter-spacing: 0.08em; white-space: nowrap; }
+@media (max-width: 700px) { .conf__attribution { order: 10; width: 100%; } }
