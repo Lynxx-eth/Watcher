@@ -22,8 +22,8 @@
 .conf__grid {
   flex: 1; display: grid; gap: var(--w-3); padding: var(--w-3);
   grid-template-columns: minmax(250px, 1fr) minmax(0, 2.2fr) minmax(280px, 1.2fr);
-  grid-template-rows: minmax(0, 1fr) auto;
-  grid-template-areas: "left center right" "bottom bottom bottom";
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  grid-template-areas: "left center right" "map map map" "bottom bottom bottom";
   min-height: 0;
 }
 .conf__left { grid-area: left; display: flex; flex-direction: column; gap: var(--w-3); min-height: 0; }
@@ -31,6 +31,7 @@
 .conf__center > .w-panel { flex: 1; }
 .conf__right { grid-area: right; display: flex; flex-direction: column; gap: var(--w-3); min-height: 0; }
 .conf__right > .w-panel:first-child { min-height: 280px; }
+.conf__map { grid-area: map; min-width: 0; }
 .conf__bottom { grid-area: bottom; display: grid; grid-template-columns: 2fr 1fr 1.4fr; gap: var(--w-3); }
 .conf__bottom > .w-panel { min-height: 170px; }
 .conf__photo { width: 140px; margin: 0 auto var(--w-4); }
@@ -39,12 +40,12 @@
 @media (max-width: 1200px) {
   .conf__grid {
     grid-template-columns: 1fr 1fr;
-    grid-template-areas: "center center" "left right" "bottom bottom";
+    grid-template-areas: "center center" "left right" "map map" "bottom bottom";
   }
   .conf__bottom { grid-template-columns: 1fr; }
 }
 @media (max-width: 700px) {
-  .conf__grid { grid-template-columns: 1fr; grid-template-areas: "center" "left" "right" "bottom"; }
+  .conf__grid { grid-template-columns: 1fr; grid-template-areas: "center" "left" "right" "map" "bottom"; }
   .conf__center { min-height: 420px; }
   .conf__bar { flex-wrap: wrap; gap: var(--w-3); }
 }

@@ -94,10 +94,10 @@ function buildSkin(): Record<RegionId, BufferGeometry> {
       { g: new CylinderGeometry(0.048, 0.056, 0.12, 20, 1, true), p: [0, 1.53, 0] },
     ]),
     torso: bake([{ g: new LatheGeometry(torsoProfile, 40), s: [1, 1, 0.62] }]),
-    armR: arm(1),
-    armL: arm(-1),
-    legR: leg(1),
-    legL: leg(-1),
+    armL: arm(1),
+    armR: arm(-1),
+    legL: leg(1),
+    legR: leg(-1),
   };
 }
 
@@ -135,10 +135,10 @@ function buildSkeleton(): Record<RegionId, BufferGeometry> {
       { g: new TorusGeometry(0.1, 0.012, 6, 32), p: [0, 0.93, -0.01], r: [deg(80), 0, 0], s: [1.1, 0.7, 1] },
       { g: new CylinderGeometry(0.008, 0.008, 0.34, 6), p: [0, 1.44, 0.02], r: [0, 0, deg(90)] }, // clavicles
     ]),
-    armR: armBones(1),
-    armL: armBones(-1),
-    legR: legBones(1),
-    legL: legBones(-1),
+    armL: armBones(1),
+    armR: armBones(-1),
+    legL: legBones(1),
+    legR: legBones(-1),
   };
 }
 

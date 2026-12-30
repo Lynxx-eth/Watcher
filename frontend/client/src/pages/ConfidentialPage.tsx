@@ -24,6 +24,7 @@ import type { RegionId } from "../three/body/regions";
 import { BRAIN_REGIONS, type BrainRegionId } from "../three/brain/brainGeometry";
 import { NeuralWaveform } from "../components/confidential/NeuralWaveform";
 import { LocationGlobePanel } from "../components/confidential/LocationGlobePanel";
+import { MapTileView } from "../components/maps/MapTileView";
 import "./ConfidentialPage.css";
 
 interface LogLine {
@@ -268,7 +269,13 @@ export function ConfidentialPage() {
             </Panel>
           </motion.div>
 
-          <motion.div className="conf__bottom" {...enter(3)}>
+          <motion.div className="conf__map" {...enter(3)}>
+            <Panel title="Location Map" code="CF-MAP" flush>
+              <MapTileView location={p.location} />
+            </Panel>
+          </motion.div>
+
+          <motion.div className="conf__bottom" {...enter(4)}>
             <Panel title={`Neural Activity${brainLabel ? ` — ${brainLabel}` : ""}`} code="CF-NRL">
               <NeuralWaveform focus={brainLabel} />
             </Panel>
